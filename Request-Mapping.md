@@ -14,5 +14,5 @@ contains the string representation of the format to which the results is seriali
 Examples: `Format.JSON`, `Format.STRING`, `"custom_format"`
 * **contentType**  
 contains content-type. Defaulted to "text/plain"
-* **fileName**
+* **fileName**  
 If the handler is set to FileAttachmentHandler, this sets the content-disposition header of the http response (filename which is downloaded)
