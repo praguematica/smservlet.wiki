@@ -32,6 +32,26 @@ public Object getUser(@PathVariable("id") String id) {
    return user;
 }
 ```
+If you need to something extra with the results apart from printing them into the output stream, you can implement your own response handler by implementing ResponseHandler interface. For example
+```java
+public class CustomResponseHandler implements ResonseHandler {
+   public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err) {
+      // do something
+   }
+   public void result(HttpServletResponse response, Object result, RequestMapping rm) {
+      // do something when exception was thrown
+   }
+}
+```
+This handler is then assigned to the method by the following way
+```java
+@RequestMapping(value="data/getUser/{id}", responseHandler=CustomResponseHandler.class)
+public Object getUser(@PathVariable("id") String id) {
+   User user = getUserByIdFromSomewhere(id);
+   return user;
+}
+```
+
 Smsservlet consists of the following:
 * Request Mapping
 * Request parameter deserialization
