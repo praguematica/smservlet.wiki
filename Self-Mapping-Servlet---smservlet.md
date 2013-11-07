@@ -1,4 +1,9 @@
-Creating a new servlet by extending smservlet allows user to easily map incoming http requests to servlet's methods by using annotations. The mapping itself is inspired by Spring MVC @RequestMapping. The motivation is to have such mechanism without having to use whole spring mvc.
+Creating a new servlet by extending smservlet allows user to easily map incoming http requests to servlet's methods by using annotations. The mapping itself is inspired by Spring MVC @RequestMapping. The motivation is to have such mechanism without having to use whole spring mvc. Additionally, smServlet contains the following:
+* deserialization of attributes from JSON
+* serialization of response to JSON
+* mechanism to add custom serialization and deserialization formats
+* custom logic of handling of a response
+* support for downloading respose as a file (attachment)
 
 Simple example:
 ```java
@@ -49,6 +54,20 @@ This handler is then assigned to the method by the following way
 public Object getUser(@PathVariable("id") String id) {
    User user = getUserByIdFromSomewhere(id);
    return user;
+}
+```
+Both **responseHandler** and **responseFormat** can be used on the servlet level by using @SelfMapped annotation, so you don't have to specify it for each of the methods, as seen in the following example:
+```java
+@SelfMapped(responseFormat=Format.JSON, responseHandler=CustomResponseHandler.class)
+public class ExampleServlet extends SelfMappedServlet {
+  @RequestMapping("data/getUser/{id}")
+  public Object getUser(@PathVariable("id") String id) {
+    // do something
+  }
+  @RequestMapping("data/addUser")
+  public Object addUser(@Attribute(value="user", format=Format.JSON) User user) {
+    // do something
+  }
 }
 ```
 
