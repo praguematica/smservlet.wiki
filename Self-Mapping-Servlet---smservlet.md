@@ -72,7 +72,7 @@ public class ExampleServlet extends SelfMappedServlet {
 ```
 ### Downloading files
 There are two different ways how to handle the attachments.
-### By using annotations
+##### By using annotations
 For downloading files, there is an appropriate ResponseHandler called **FileAttachmentHandler** part of the library. In addition to this handler, there is another parameter called **fileName**
 Example:
 ```java
@@ -82,7 +82,7 @@ public Object getUser(@Attribute(value="id") String id) {
    return user;
 }
 ```
-### Programatically
+##### Programatically
 If you need a bit of more control, for example, when you need to generate the filename based on the data, you can achieve this by returning **FileAttachment** object. See the following example:
 ```java
 @RequestMapping("data/getUser/{id}", responseHandler=FileAttachmentHandler.class)
