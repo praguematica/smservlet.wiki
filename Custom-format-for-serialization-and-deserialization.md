@@ -10,10 +10,10 @@ public Object doSomething(@Attribute(value="xml_in", format="xml") User user) {
 }
 ```
 * **public Object serialize(Object obj)**  
-This method is used for serializing response. The method returns string representation of the object.
+This method is used for [serializing response](https://github.com/mara-mfa/smservlet/wiki/Response-Serialization). The method returns string representation of the object.
 
 * **public <T> T deserialize(String str, Class<T> type)**  
-This method is used for deserializing request attribute. The method should return an object of the  provided type.
+This method is used for [deserializing request attributes](https://github.com/mara-mfa/smservlet/wiki/Request-parameter-deserialization). The method should return an object of the  provided type.
 
 ##### Example:
 The following example shows how to implement custom serializer / deserializer. For the sake of simplicity we will use xstream to do the actual job, so if you want to use this serializer, don't forget to reference xstream library in your project.
