@@ -5,7 +5,7 @@ Additionally to the request mapping, smServlet does the following:
 * contains mechanism to add **custom serialization and deserialization formats**
 * allows to implement **custom logic** of handling of a response
 * support for downloading respose as a file (attachment)
-* see [Installation and quick start guide](https://github.com/mara-mfa/smservlet/wiki/0.-Installation) for getting started
+* see [Installation and quick start guide](https://github.com/mara-mfa/smservlet/wiki/Installation) for getting started
 
 ***
 #### SMServlet - by theory
