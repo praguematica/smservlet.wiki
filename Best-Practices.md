@@ -5,3 +5,11 @@ However, there is an easier way to tell smservlet to return different HTTP Respo
 * MappingProcessorExceptionType.UNAUTHORIZED = 401
 * MappingProcessorExceptionType.NOT_FOUND = 404
 
+The following examples shows how to return HTTP 404 error:
+```java
+@RequestMapping("data/doSomething")
+public Object doSomething() {
+   throw new MappingProcessorException(MappingProcessorExceptionType.NOT_FOUND, "Damn, can't find it");
+}
+```
+
