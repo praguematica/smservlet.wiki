@@ -1,3 +1,24 @@
+Similarly to the [request parameter desrialization](https://github.com/mara-mfa/smservlet/wiki/Request-parameter-deserialization), sms servlet provides easy way to format the response to suit your needs. By default, anything what comes out the method is send to the output stream as String. Simple example follows.
+```java
+@RequestMapping("data/doSomething")
+public Object doSomething() {
+   return "Hello World"
+}
+```
+That is fine for method which return String or Numbers but it may be insufficient when we need to return more complex objects, such as some user's details. For these cases, smservlet must know what is the expected format. Example how to respond with the data in JSON format follows:
+```java
+@RequestMapping(value="data/getUserDetails", format=Format.JSON)
+public Object getUserDetails(@Attribute("id") String userId) {
+   User user = getUserFromSomewhere(userId);
+   return user;
+}
+```
 #### Available formats
+Currently, there are 2 formats included in the library. 
+* String - no need of any deserialization because request parameters always come as string
+* JSON - uses GSON library to serialize / deserialize the object. **Please note you need to reference GSON library in order to use this serializer / deserializer
 
-#### Custom formats
+#### Providing custom format
+Because this process is the same for both parameter deserization and [request parameter deserialization](https://github.com/mara-mfa/smservlet/wiki/Request-parameter-deserialization), it is described on a separate page.
+
+[Custom format for serialization and deserialization](https://github.com/mara-mfa/smservlet/wiki/Custom-format-for-serialization-and-deserialization)
