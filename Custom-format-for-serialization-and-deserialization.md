@@ -19,7 +19,7 @@ This method is used for deserializing request attribute. The method should retur
 The following example shows how to implement custom serializer / deserializer. For the sake of simplicity we will use xstream to do the actual job, so if you want to use this serializer, don't forget to reference xstream library in your project.
 
 ```java
-public class SerializerJsonImpl implements Serializer {
+public class XmlSerializer implements Serializer {
   private xstream = new XStream();
   public Object serialize(Object obj) throws MappingProcessorException {
     return xstream.toXML(obj);
@@ -34,5 +34,24 @@ public class SerializerJsonImpl implements Serializer {
   }
 }
 ```
-
 #### Step 2 - Registering custom serializer / deserializer to the smservlet
+Now when we have custom serializer / deserializer ready, we need to let smservlet know about its existance. The list of available formats is held the mapping processor object which is part of every smservlet. To add custom format, we need to run the following, preferably in the init() method of the servlet:
+```java
+mappingProcessor.registerSerializer(new XmlSerializer());
+```
+Now we should be able to use our own serializer / deserializer as seen in the following example:
+```java
+public class ExampleServlet extends SelfMappedServlet {
+  @Override
+  public void init() throws ServletException {
+    super.init();
+    mappingProcessor.registerSerializer(new XmlSerializer());
+  }
+
+  @RequestMapping(value="data/getUser/{id}", responseFormat="xml")
+  public Object getUser(@PathVariable("id") String id) {
+    User user = getUserFromSomewhere(id);
+    return user;
+  }
+}
+```
