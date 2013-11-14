@@ -10,10 +10,31 @@ public Object doSomething(@Attribute(value="xml_in", format="xml") User user) {
 }
 ```
 * **public Object serialize(Object obj)**  
-This method is used for **serializing response**. The method returns string representation of the object.
+This method is used for serializing response. The method returns string representation of the object.
 
 * **public <T> T deserialize(String str, Class<T> type)**  
-This method is used for **deserializing request attribute**. The method should return an object of the  provided type.
+This method is used for deserializing request attribute. The method should return an object of the  provided type.
+
+##### Example:
+The following example shows how to implement custom serializer / deserializer. For the sake of simplicity we will use xstream to do the actual job, so if you want to use this serializer, don't forget to reference xstream library in your project.
+
+```java
+public class SerializerJsonImpl implements Serializer {
+  private xstream = new XStream();
+  public Object serialize(Object obj) throws MappingProcessorException {
+    return xstream.toXML(obj);
+  }
+
+  public <T> T deserialize(String str, Class<T> type) {
+    return type.cast(xstream.fromXML(xml));
+  }
+
+  public String type() {
+    return "xml";
+  }
+}
+```
+
 
 
 #### Registering custom serializer / deserializer to the smservlet
