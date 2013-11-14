@@ -13,24 +13,12 @@ public Object addUser(@Attribute(value="user_json", format=Format.JSON) User use
    return doSomethingWithUser(user);
 }
 ```
-
-
-If you want to map the request to your annotated method, you want smservlet to automaticaly populate parameters for your method.
-By default, all parameters of annotated methods are provided as string.
-```java
-@RequestMapping(value="data/doSomething")
-public Object doSomething(@Attribute("param_name") String param) {
-  //
-}
-```
-
-
-If you want smservlet to deserialize the object which is incoming in the request, you need to specify 
 #### Available formats
 Currently, there are 2 formats included in the library. 
 * String - no need of any deserialization because request parameters always come as string
-* JSON - uses GSON library to serialize / deserialize the object
+* JSON - uses GSON library to serialize / deserialize the object. **Please note you need to reference GSON library in order to use this serializer / deserializer
 
+#### Providing custom format
+Because this process is the same for both parameter deserization and [response serialization](https://github.com/mara-mfa/smservlet/wiki/Response-Serialization), it is described on a separate page.
 
-
-#### Custom Formats
+[Custom format for serialization and deserialization](https://github.com/mara-mfa/smservlet/wiki/Custom-format-for-serialization-and-deserialization)
