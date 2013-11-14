@@ -1,5 +1,5 @@
 Providing a custom format for serialization and deserialization consists of two steps
-#### Implementing serializer / deserializer
+#### Step 1 - Implementing serializer / deserializer
 To create custom serializer / deserializer you need to create class which implements `com.dvwsolutions.urlmapping.serializers` interface. This interface consists of 3 methods
 * **public String type()**  
 This method returns a string representation of the format. This is used in @Attribute annotation as the **format** value. For example, if we want to create xml serializer and this method returns "xml", the method signature will look like the following:
@@ -35,6 +35,4 @@ public class SerializerJsonImpl implements Serializer {
 }
 ```
 
-
-
-#### Registering custom serializer / deserializer to the smservlet
+#### Step 2 - Registering custom serializer / deserializer to the smservlet
