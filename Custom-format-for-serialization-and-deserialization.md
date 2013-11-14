@@ -34,7 +34,7 @@ public class XmlSerializer implements Serializer {
   }
 }
 ```
-#### Step 2 - Registering custom serializer / deserializer to the smservlet
+#### Step 2 - registering custom serializer / deserializer to the smservlet
 Now when we have custom serializer / deserializer ready, we need to let smservlet know about its existance. The list of available formats is held the mapping processor object which is part of every smservlet. To add custom format, we need to run the following, preferably in the init() method of the servlet:
 ```java
 mappingProcessor.registerSerializer(new XmlSerializer());
