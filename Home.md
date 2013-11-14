@@ -9,7 +9,11 @@ Additionally to the request mapping, smServlet does the following:
 * see [Installation and quick start guide](https://github.com/mara-mfa/smservlet/wiki/0.-Installation) for getting started
 
 ***
+#### SMServlet - by theory
+The following diagram shows the process from receiving the request to sending back the response.
+<img src="https://s3-eu-west-1.amazonaws.com/smservlet/smservlet_cycle.svg">
 
+#### SMServlet - by examples
 To start with, see the following simple example:
 ```java
 public class ExampleServlet extends SelfMappedServlet {
@@ -108,6 +112,5 @@ public Object getUser(@Attribute(value="id") String id) {
    return new FileAttachment("text-plain", "user-details-" + id, user);
 }
 ```
-
 
 
