@@ -13,11 +13,11 @@ Additionally to the request mapping, smServlet does something extra:
 The following diagram shows the process from receiving the request to sending back the response.
 <img src="https://s3-eu-west-1.amazonaws.com/smservlet/smservlet_cycle.svg">
 For more deatils follow these links: 
-* [request mapping](https://github.com/mara-mfa/smservlet/wiki/Request-Mapping)
-* [parameter deserialization](https://github.com/mara-mfa/smservlet/wiki/Request-parameter-deserialization)
-* [best practices for annotated method execution](https://github.com/mara-mfa/smservlet/wiki/Best-Practices)
-* [response serialization](https://github.com/mara-mfa/smservlet/wiki/Response-Serialization)
-* [response handling](https://github.com/mara-mfa/smservlet/wiki/Response-Handling)
+* [request mapping](wiki/Request-Mapping)
+* [parameter deserialization](wiki/Request-parameter-deserialization)
+* [best practices for annotated method execution](wiki/Best-Practices)
+* [response serialization](wiki/Response-Serialization)
+* [response handling](wiki/Response-Handling)
 
 #### SMServlet - by examples
 To start with, see the following simple example:
