@@ -7,7 +7,6 @@ public class ExampleServlet extends SelfMappedServlet {
   public Object doSomething() {
      ...
   }
-
 }
 ```
 #### Example 2 - method level
@@ -20,8 +19,6 @@ public class ExampleServlet extends SelfMappedServlet {
   }
 }
 ```
-
-#### Available handlers
 There are already included some of the most frequent types of response handlers.
 * **DefaultHandler**  
 This handler is used in most of the standard cases. It simply sends the serialized result to the output stream.
