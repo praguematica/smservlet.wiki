@@ -15,6 +15,7 @@ If you need a bit of more control, for example, when you need to generate the fi
 @RequestMapping("data/getUser/{id}", responseHandler=FileAttachmentHandler.class)
 public Object getUser(@Attribute(value="id") String id) {
    User user = getUserByIdFromSomewhere(id);
-   return new FileAttachment("text-plain", "user-details-" + id, user.getBytes());
+   byte[] contents = user.getBytes();
+   return new FileAttachment("text-plain", "user-details-" + id, contents);
 }
 ```
