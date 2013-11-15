@@ -22,7 +22,7 @@ If there are multiple matches (more methods match), **only first method is used*
 * **responseHandler**  
 Specifies the response handler class.  
 This class must inherrit from `com.dvwsolutions.urlmapping.handlers.ResponseHandler` interface.  
-See [Response handling](wiki/Response-Handling) for more details.
+See [Response handling](Response-Handling) for more details.
 * **responseFormat**  
 contains the string representation of the format to which the results is serialized into.  
 Examples: `Format.JSON`, `Format.STRING`, `"custom_format"`
