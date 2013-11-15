@@ -24,7 +24,7 @@ There are already included some of the most frequent types of response handlers.
 * **DefaultHandler**  
 This handler is used in most of the standard cases. It simply sends the serialized result to the output stream.
 * **FileAttachmentHandler**  
-This handler is used when there is a need to download the result as an attachment. This handler is a little different as it uses a few more extra properties from the annotation. It also not intened to be used on the class level because there are no properties like fileName in the @SelfMapped annotation. However, if you don't need to specify the filename using annotation, you still can use it and generate the filename on fly. See [wiki/File-Downloading](File Downloading) for more details.
+This handler is used when there is a need to download the result as an attachment. This handler is a little different as it uses a few more extra properties from the annotation. It also not intened to be used on the class level because there are no properties like fileName in the @SelfMapped annotation. However, if you don't need to specify the filename using annotation, you still can use it and generate the filename on fly. See (File Downloading)[wiki/File-Downloading] for more details.
 #### Implementation of custom Response Handler
 To implement custom response handling, the interface `com.dvwsolutions.urlmapping.handlers.ResponseHandler` must be implemented. The interface contains the following two methods
 ```java 
