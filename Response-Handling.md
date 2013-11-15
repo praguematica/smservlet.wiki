@@ -45,12 +45,14 @@ Object containing the result returned by the mapped methods. If there was a form
 Object which represents the annotation [@RequestMapping](https://github.com/mara-mfa/smservlet/wiki/2.-Request-Mapping). You can access the properties set by this annotation.
 
 * **Object errContents**  
-This object usually contains the error message thrown by an exception.
+This object usually contains the error message thrown by an exception.  
+See [throwing exceptions](Best-Practices#throwing-exceptions) section in the best practices document for more details.
 
 * **MappingProcessorError err**  
 This object contains details of the error. It has two properties.  
 String message - error message  
-Throwable throwable - details of an exception
+Throwable throwable - details of an exception  
+See [throwing exceptions](Best-Practices#throwing-exceptions) section in the best practices document for more details.
 
 ##### Example of custom ResponseHandler
 To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.  
