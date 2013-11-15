@@ -1,7 +1,7 @@
 Response handler can be set on both class and method levels as seen in the following examples:
 #### Example 1 - class level
 ```java
-@SelfMapped(responseHandler=CustomResponseHandler.class)
+@SelfMapped(responseHandler=DefaultHandler.class)
 public class ExampleServlet extends SelfMappedServlet {
   @RequestMapping("data/doSomething")
   public Object doSomething() {
@@ -14,12 +14,13 @@ public class ExampleServlet extends SelfMappedServlet {
 ```java
 @SelfMapped
 public class ExampleServlet extends SelfMappedServlet {
-  @RequestMapping(value="data/doSomething", responseHandler=CustomResponseHandler.class)
+  @RequestMapping(value="data/doSomething", responseHandler=DefaultHandler.class)
   public Object doSomething() {
      ...
   }
 }
 ```
+#### Available handlers
 There are already included some of the most frequent types of response handlers.
 * **DefaultHandler**  
 This handler is used in most of the standard cases. It simply sends the serialized result to the output stream.
