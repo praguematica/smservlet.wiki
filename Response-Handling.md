@@ -30,12 +30,8 @@ This handler is used when there is a need to download the result as an attachmen
 To implement custom response handling, the interface `com.dvwsolutions.urlmapping.handlers.ResponseHandler` must be implemented. The interface contains the following two methods
 
 ```java
-public void result(HttpServletResponse response, Object result, RequestMapping requestMapping)
-```  
-and
-
-```java
-public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err)
+public void result(HttpServletResponse response, Object result, RequestMapping requestMapping);
+public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err);
 ```
 
 where
