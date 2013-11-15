@@ -10,3 +10,13 @@ public class ExampleServlet extends SelfMappedServlet {
 
 }
 ```
+#### Example 2 - method level
+```java
+@SelfMapped
+public class ExampleServlet extends SelfMappedServlet {
+  @RequestMapping(value="data/doSomething", responseHandler=CustomResponseHandler.class)
+  public Object doSomething() {
+     ...
+  }
+}
+```
