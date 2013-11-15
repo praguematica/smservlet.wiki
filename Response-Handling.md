@@ -20,6 +20,7 @@ public class ExampleServlet extends SelfMappedServlet {
   }
 }
 ```
+
 #### Available handlers
 There are already included some of the most frequent types of response handlers.
 * **DefaultHandler**  
