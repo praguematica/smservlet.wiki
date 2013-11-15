@@ -1,23 +1,21 @@
-blabla 
+### Downloading files
+There are two different ways how to handle the attachments.
+##### By using annotations
+For downloading files, there is an appropriate ResponseHandler called **FileAttachmentHandler** part of the library. In addition to this handler, there is another parameter called **fileName**
+Example:
 ```java
-public class CustomResponseHandler implements ResponseHandler {
-  public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err) {
-    try {
-      response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-      response.getWriter().println(errContents);
-    } catch (IOException e1) {
-      e1.printStackTrace();
-    }
-  }
-
-  public void result(HttpServletResponse response, Object result, RequestMapping requestMapping) throws MappingProcessorException {
-    try {
-      response.setContentType(requestMapping.contentType());
-      response.getWriter().print(result);
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-  }
+@RequestMapping("data/getUser/{id}", responseHandler=FileAttachmentHandler.class, fileName="user-details.txt", content-type="text/plain")
+public Object getUser(@Attribute(value="id") String id) {
+   User user = getUserByIdFromSomewhere(id);
+   return user;
 }
 ```
-blabla
+##### Programatically
+If you need a bit of more control, for example, when you need to generate the filename based on the data, you can achieve this by returning **FileAttachment** object. See the following example:
+```java
+@RequestMapping("data/getUser/{id}", responseHandler=FileAttachmentHandler.class)
+public Object getUser(@Attribute(value="id") String id) {
+   User user = getUserByIdFromSomewhere(id);
+   return new FileAttachment("text-plain", "user-details-" + id, user);
+}
+```
