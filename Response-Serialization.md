@@ -16,7 +16,7 @@ public Object getUserDetails(@Attribute("id") String userId) {
 #### Available formats
 Currently, there are 2 formats included in the library. 
 * String - no need of any deserialization because request parameters always come as string
-* JSON - uses GSON library to serialize / deserialize the object. **Please note you need to reference GSON library in order to use this serializer / deserializer**
+* JSON - uses GSON library to serialize / deserialize the object. **Please note you need to reference [GSON](http://code.google.com/p/google-gson/) library in order to use this serializer / deserializer**
 
 #### Providing custom format
 Because this process is the same for both parameter deserization and [request parameter deserialization](https://github.com/mara-mfa/smservlet/wiki/Request-parameter-deserialization), it is described on a separate page.
