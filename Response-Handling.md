@@ -31,27 +31,22 @@ and
 public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err)
 ```
 where
-* **HttpServletResponse response** 
+* **HttpServletResponse response**  
+Standard HttpServletResponse object provided by the servlet. In most cases, the output stream provided by this object is used print out the results.
 
-> Standard HttpServletResponse object provided by the servlet. In most cases, the output stream provided by this object is used print out the results.
+* **Object result**  
+Object containing the result returned by the mapped methods. If there was a format set, the data are coming in already serialized.
 
-* **Object result**
+* **RequestMapping requestMapping**  
+Object which represents the annotation [@RequestMapping](https://github.com/mara-mfa/smservlet/wiki/2.-Request-Mapping). You can access the properties set by this annotation.
 
-> Object containing the result returned by the mapped methods. If there was a format set, the data are coming in already serialized.
+* **Object errContents**  
+This object usually contains the error message thrown by an exception.
 
-* **RequestMapping requestMapping**
-
-> Object which represents the annotation [@RequestMapping](https://github.com/mara-mfa/smservlet/wiki/2.-Request-Mapping). You can access the properties set by this annotation.
-
-* **Object errContents**
-
-> This object usually contains the error message thrown by an exception.
-
-* **MappingProcessorError err**
-
-> This object contains details of the error. It has two properties
-> * String message - error message
-> * Throwable throwable - details of an exception
+* **MappingProcessorError err**  
+This object contains details of the error. It has two properties<br>
+* String message - error message<br>
+* Throwable throwable - details of an exception<br>
 
 #### Example of custom ResponseHandler
 To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.
