@@ -54,7 +54,7 @@ This object contains details of the error. It has two properties.
 String message - error message  
 Throwable throwable - details of an exception
 
-#### Example of custom ResponseHandler
+##### Example of custom ResponseHandler
 To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.
 ```java
 public class CustomResponseHandler implements ResponseHandler {
