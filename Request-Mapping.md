@@ -21,11 +21,9 @@ If there are multiple matches (more methods match), **only first method is used*
 
 * **responseHandler**  
 Specifies the response handler class.  
-This class must inherrit from `com.dvwsolutions.urlmapping.handlers.ResponseHandler` interface.  
 See [Response handling](Response-Handling) for more details.
 * **responseFormat**  
-contains the string representation of the format to which the results is serialized into.  
-Examples: `Format.JSON`, `Format.STRING`, `"custom_format"`
+Contains the format which should the response be serialized to. SMServlet currently contains only two formats, `Format.JSON` and `Format.STRING`. However, there is a simple mechanism which allows you to implement your own formats. See [response serialization](https://github.com/mara-mfa/smservlet/wiki/Response-Serialization) for more details.
 * **contentType**  
 contains content-type. Defaulted to "text/plain"
 * **fileName**  
