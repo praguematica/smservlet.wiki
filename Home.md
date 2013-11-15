@@ -18,6 +18,7 @@ To read about the details of each step, follow the links below:
 * [best practices for annotated method execution](wiki/Best-Practices)
 * [response serialization](wiki/Response-Serialization)
 * [response handling](wiki/Response-Handling)
+* [downloading files](wiki/Downloading-Files)
 
 #### SMServlet - by examples
 To start with, see the following simple example:
