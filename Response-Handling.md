@@ -45,8 +45,8 @@ This object usually contains the error message thrown by an exception.
 
 * **MappingProcessorError err**  
 This object contains details of the error. It has two properties<br>
-* String message - error message<br>
-* Throwable throwable - details of an exception<br>
+- String message - error message<br>
+- Throwable throwable - details of an exception<br>
 
 #### Example of custom ResponseHandler
 To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.
