@@ -1,10 +1,23 @@
-Mapping a request to the servlet method is done by annotating method with @RequestMapping.
+If you want your method to be recognized by SMServlet, you need to annotate it using @RequestMapping annotation. @RequestMapping has the following parameters:
 
 **@RequestMapping** has 3 properties
 * **value**  
-Contains the expected URL pattern. The pattern can contain variables which are then resolved by using @Attribute annotation.  
-Examples:
-`/data/getAllPersons`, `/data/getPerson/{id}`, `/data/{entity}/{action}/{id}`
+Contains the expected URL pattern. For example `data/getAllPersons`.<BR>
+If the url pattern contains path variables as well, corresponding method parameters need to be declared in the method signature. For exapmle: <br>
+```java
+@RequestMapping("data/getPerson/{id}")
+public Object getPerson(@Attribute("id") String id) {
+   // url data/getPerson/23 sets id to 23
+}
+```
+```java
+@RequestMapping("data/{entity}/{action}/{id}")
+public Object getEntity(@Attribute("type") String type, @Attribute("action") String action, @Attribute("id") Integer id) {
+   // url data/user/get/12 results in 
+   // entity = "user", action="get", id="12"
+}
+```
+
 * **responseHandler**  
 Specifies the response handler class.  
 This class must inherrit from `com.dvwsolutions.urlmapping.handlers.ResponseHandler` interface.  
