@@ -55,7 +55,8 @@ String message - error message
 Throwable throwable - details of an exception
 
 ##### Example of custom ResponseHandler
-To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.
+To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.  
+
 ```java
 public class CustomResponseHandler implements ResponseHandler {
   public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err) {
