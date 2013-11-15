@@ -17,7 +17,7 @@ public Object getEntity(@Attribute("type") String type, @Attribute("action") Str
    // entity = "user", action="get", id="12"
 }
 ```
-If there are multiple matches for the same pattern, **only first successful match is used**.  
+If there are multiple matches (more methods match), **only first method is used**.  
 
 * **responseHandler**  
 Specifies the response handler class.  
