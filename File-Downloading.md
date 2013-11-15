@@ -1,3 +1,4 @@
+blabla 
 ```java
 public class CustomResponseHandler implements ResponseHandler {
   public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err) {
@@ -19,3 +20,4 @@ public class CustomResponseHandler implements ResponseHandler {
   }
 }
 ```
+blabla
