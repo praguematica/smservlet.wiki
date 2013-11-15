@@ -58,6 +58,16 @@ Throwable throwable - details of an exception
 To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.  
 
 ```java
+@SelfMapped
+public class ExampleServlet extends SelfMappedServlet {
+  @RequestMapping(value="data/doSomething", responseHandler=DefaultHandler.class)
+  public Object doSomething() {
+     ...
+  }
+}
+```
+
+```java
 public class CustomResponseHandler implements ResponseHandler {
   public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err) {
     try {
@@ -78,4 +88,3 @@ public class CustomResponseHandler implements ResponseHandler {
   }
 }
 ```
-.
