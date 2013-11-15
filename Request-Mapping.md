@@ -23,7 +23,8 @@ If there are multiple matches (more methods match), **only first method is used*
 Specifies the response handler class.  
 See [Response handling](Response-Handling) for more details.
 * **responseFormat**  
-Contains the format which should the response be serialized to. SMServlet currently contains only two formats, `Format.JSON` and `Format.STRING`. However, there is a simple mechanism which allows you to implement your own formats. See [response serialization](https://github.com/mara-mfa/smservlet/wiki/Response-Serialization) for more details.
+Contains the format which should the response be serialized to. SMServlet currently contains only two formats, `Format.JSON` and `Format.STRING`. However, there is a simple mechanism which allows you to implement your own formats.  
+See [response serialization](https://github.com/mara-mfa/smservlet/wiki/Response-Serialization) for more details.
 * **contentType**  
 contains content-type. Defaulted to "text/plain"
 * **fileName**  
