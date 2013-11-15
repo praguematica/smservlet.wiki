@@ -53,3 +53,27 @@ where
 > * String message - error message
 > * Throwable throwable - details of an exception
 
+#### Example of custom ResponseHandler
+To illustrate the possibilities of the custom handler, see the source code of the default response handler contained in the library.
+```java
+public class CustomResponseHandler implements ResponseHandler {
+  public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err) {
+    try {
+      response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+      response.getWriter().println(errContents);
+    } catch (IOException e1) {
+      e1.printStackTrace();
+    }
+  }
+
+  public void result(HttpServletResponse response, Object result, RequestMapping requestMapping) throws MappingProcessorException {
+    try {
+      response.setContentType(requestMapping.contentType());
+      response.getWriter().print(result);
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+}
+```
+
