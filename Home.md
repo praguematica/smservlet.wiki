@@ -1,12 +1,12 @@
 **SMServlet - Self Mapping Servlet** allows user to easily map incoming http requests to servlet's methods by using annotations. The mapping itself is inspired by Spring MVC @RequestMapping. The motivation is to have such mechanism without having to use whole spring mvc as well as when being limited by using older servlet specification 2.5. 
 
 Additionally to the request mapping, smServlet does something extra:
-* deserializes GET / POST attributes from JSON (using (http://code.google.com/p/google-gson/)[gson]))
-* serializes response to JSON (using [http://code.google.com/p/google-gson/](gson))
+* deserializes GET / POST attributes from JSON (using [gson](http://code.google.com/p/google-gson/))
+* serializes response to JSON (using [gson](http://code.google.com/p/google-gson/))
 * contains mechanism to add **custom serialization and deserialization formats**
 * allows to implement **custom logic** of handling of a response
 * support for downloading respose as a file (attachment)
-* see [Installation and quick start guide](https://github.com/mara-mfa/smservlet/wiki/Installation) for getting started
+* see [Installation and quick start guide](wiki/Installation) for getting started
 
 ***
 #### SMServlet - by theory
