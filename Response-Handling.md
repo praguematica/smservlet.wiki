@@ -27,14 +27,17 @@ This handler is used in most of the standard cases. It simply sends the serializ
 This handler is used when there is a need to download the result as an attachment. This handler is a little different as it uses a few more extra properties from the annotation. It also not intened to be used on the class level because there are no properties like fileName in the @SelfMapped annotation. However, if you don't need to specify the filename using annotation, you still can use it and generate the filename on fly. See [File Downloading](File-Downloading) for more details.
 
 #### Implementation of custom Response Handler
-To implement custom response handling, the interface `com.dvwsolutions.urlmapping.handlers.ResponseHandler` must be implemented. The interface contains the following two methods  
-```java 
+To implement custom response handling, the interface `com.dvwsolutions.urlmapping.handlers.ResponseHandler` must be implemented. The interface contains the following two methods
+
+```java
 public void result(HttpServletResponse response, Object result, RequestMapping requestMapping)
 ```  
-and  
+and
+
 ```java
 public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err)
-```  
+```
+
 where
 * **HttpServletResponse response**  
 Standard HttpServletResponse object provided by the servlet. In most cases, the output stream provided by this object is used print out the results.
