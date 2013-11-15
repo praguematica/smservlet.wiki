@@ -5,14 +5,14 @@ Additionally to the request mapping, smServlet does something extra:
 * serializes response to JSON (using [gson](http://code.google.com/p/google-gson/))
 * contains mechanism to add **custom serialization and deserialization formats**
 * allows to implement **custom logic** of handling of a response
-* support for downloading respose as a file (attachment)
+* provides some of the **frequently used handlers** (downloading of an attachment for example)
 * see [Installation and quick start guide](wiki/Installation) for getting started
 
 ***
 #### SMServlet - by theory
-The following diagram shows the process from receiving the request to sending back the response.
+SMServlet process consists of 5 steps which are independent on each other. The following diagram shows the process from receiving the request to sending back the response.
 <img src="https://s3-eu-west-1.amazonaws.com/smservlet/smservlet_cycle.svg">
-For more deatils follow these links: 
+To read about the details of each step, follow the links below:
 * [request mapping](wiki/Request-Mapping)
 * [parameter deserialization](wiki/Request-parameter-deserialization)
 * [best practices for annotated method execution](wiki/Best-Practices)
@@ -52,7 +52,7 @@ public Object getUser(@PathVariable("id") String id) {
    return user;
 }
 ```
-There are 3 objects which, if declared in the function signature, are automatically set by smservlet.
+There are 3 object types, which when declared in the method parameters, are automatically set by smservlet.
 * HttpSession
 * HttpServletRequest
 * HttpServletResponse
