@@ -29,3 +29,6 @@ See [response serialization](https://github.com/mara-mfa/smservlet/wiki/Response
 contains content-type. Defaulted to "text/plain"
 * **fileName**  
 If the handler is set to FileAttachmentHandler, this sets the content-disposition header of the http response (filename which is downloaded)
+
+* **encoding**  
+Response handler uses this value to set response character encoding (`response.setCharacterEncoding()`). Default is set to UTF-8
