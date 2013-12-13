@@ -31,7 +31,7 @@ To implement custom response handling, the interface `com.dvwsolutions.urlmappin
 
 ```java
 public void result(HttpServletResponse response, Object result, RequestMapping requestMapping);
-public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err);
+public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err, RequestMapping requestMapping);
 ```
 
 where
@@ -59,8 +59,9 @@ To illustrate the possibilities of the custom handler, see the source code of th
 
 ```java
 public class CustomResponseHandler implements ResponseHandler {
-  public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err) {
+  public void fault(HttpServletResponse response, Object errContents, MappingProcessorError err, RequestMapping requestMapping) {
     try {
+      response.setCharacterEncoding(requestMapping.encoding());
       response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
       response.getWriter().println(errContents);
     } catch (IOException e1) {
@@ -70,6 +71,7 @@ public class CustomResponseHandler implements ResponseHandler {
 
   public void result(HttpServletResponse response, Object result, RequestMapping requestMapping) throws MappingProcessorException {
     try {
+      response.setCharacterEncoding(requestMapping.encoding());
       response.setContentType(requestMapping.contentType());
       response.getWriter().print(result);
     } catch (IOException e) {
