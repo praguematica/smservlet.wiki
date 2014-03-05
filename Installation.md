@@ -3,8 +3,9 @@
 * [GSON](http://code.google.com/p/google-gson/)
 
 ##### Using smservlet from precompiled binary JAR library
-Latest version: 
-[smservlet-1.1.jar](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.1.jar)
+Latest version:  
+[smservlet-1.1.jar](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.1.jar)  
+
 Older versions:  
 [smservlet-1.0-SNAPSHOT.jar](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.0-SNAPSHOT.jar)
 
