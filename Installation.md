@@ -3,7 +3,12 @@
 * [GSON](http://code.google.com/p/google-gson/)
 
 ##### Using smservlet from precompiled binary JAR library
-Latest version of the precompiled binary JAR can be downloaded from [here](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.0-SNAPSHOT.jar). Start using smservlet by simply adding this library to the build path.
+Latest version: 
+[smservlet-1.1.jar](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.1.jar)
+Older versions: 
+[smservlet-1.0-SNAPSHOT.jar](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.0-SNAPSHOT.jar)
+
+Start using smservlet by simply adding this library to the build path.
 
 ##### Using smservlet from source code 
 The repository on github contains a maven2 project. To get this project, open the console and run the following:
