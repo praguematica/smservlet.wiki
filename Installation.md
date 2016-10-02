@@ -4,7 +4,7 @@ https://github.com/praguematica/smservlet-example
 
 #### Dependencies
 * HttpServlet version 2.5
-* [GSON](http://code.google.com/p/google-gson/)
+* [GSON](http://code.google.com/p/google-gson/) (in case you want to serialize / deserialize in JSON)
 
 ##### Getting smservlet from OSS Sonatype maven repository 
 Add the following to your pom.xml file (or maven settings.xml file):
