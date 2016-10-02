@@ -6,13 +6,13 @@ Contains the expected URL pattern. For example `data/getAllPersons`.<BR>
 If the url pattern contains path variables as well, corresponding method parameters need to be declared in the method signature. For exapmle: <br>
 ```java
 @RequestMapping("data/getPerson/{id}")
-public Object getPerson(@Attribute("id") String id) {
+public Object getPerson(@PathVariable("id") String id) {
    // url data/getPerson/23 sets id to 23
 }
 ```
 ```java
 @RequestMapping("data/{entity}/{action}/{id}")
-public Object getEntity(@Attribute("type") String type, @Attribute("action") String action, @Attribute("id") Integer id) {
+public Object getEntity(@PathVariable("type") String type, @PathVariable("action") String action, @PathVariable("id") Integer id) {
    // url data/user/get/12 results in 
    // entity = "user", action="get", id="12"
 }
