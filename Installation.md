@@ -43,7 +43,7 @@ Add the following to your pom.xml file (or maven settings.xml file):
 ##### Using smservlet from source code 
 The repository on github contains a maven2 project. To get this project, open the console and run the following:
 
-1. `git clone https://github.com/mara-mfa/smservlet.git`
+1. `git clone https://github.com/pragueamatica/smservlet.git`
 2. `mvn clean`
 3. `mvn install`
 
