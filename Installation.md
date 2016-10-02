@@ -1,3 +1,7 @@
+#### Example Project
+I have created a very simple maven project for a quick start
+https://github.com/praguematica/smservlet-example
+
 #### Dependencies
 * HttpServlet version 2.5
 * [GSON](http://code.google.com/p/google-gson/)
