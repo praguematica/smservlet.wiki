@@ -53,5 +53,5 @@ There, set `M2_REPO` to your maven repository location. (`C:\Users\[user]\.m2\re
 4. Create servlet which extends com.dvwsolutions.smservlet.SelfMappedServlet
 5. Modify web.xml to map requests to the servlet. Use /data/* for mapping all requests starting with data, for example.
 6. In the servlet, remove doGet and doPost methods. These are implemented by selfMappedServlet.
-7. Create public method and annotate it by data/test for example. In thismethod, return "Hello World" for example.
+7. Create **public** method and annotate it by data/test for example. In thismethod, return "Hello World" for example.
 8. Deploy, test
