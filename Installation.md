@@ -7,7 +7,7 @@ https://github.com/praguematica/smservlet-example
 * [GSON](http://code.google.com/p/google-gson/)
 
 ##### Getting smservlet from OSS Sonatype maven repository 
-Add the following to your pom.xml file:
+Add the following to your pom.xml file (or maven settings.xml file):
 ```xml
 <project>
 ...
@@ -16,6 +16,7 @@ Add the following to your pom.xml file:
       <id>sonatype-nexus-releases</id>
       <url>https://oss.sonatype.org/content/repositories/releases</url>
     </repository>
+
     <!-- For snapshots use following -->
     <!-- <repository> -->
     <!--   <id>sonatype-nexus-snapshots</id> -->
