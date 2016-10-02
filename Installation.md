@@ -20,6 +20,11 @@ Add the following to your pom.xml file:
       <artifactId>smservlet</artifactId>
       <version>1.2.0</version>
     </dependency>
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>servlet-api</artifactId>
+      <version>2.5</version>
+    </dependency>
   </dependencies>
 ...
 </project>
