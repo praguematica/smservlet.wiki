@@ -2,15 +2,28 @@
 * HttpServlet version 2.5
 * [GSON](http://code.google.com/p/google-gson/)
 
-##### Using smservlet from precompiled binary JAR library
-Latest version:  
-[smservlet-1.1.jar](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.1.jar)  
-
-Older versions:  
-[smservlet-1.0-SNAPSHOT.jar](https://s3-eu-west-1.amazonaws.com/smservlet/smservlet-1.0-SNAPSHOT.jar)
-
-Start using smservlet by simply adding this library to the build path.
-
+##### Getting smservlet from OSS Sonatype maven repository 
+Add the following to your pom.xml file:
+```
+<project>
+...
+  <repositories>
+    <repository>
+      <id>sonatype-nexus-releases</id>
+      <url>https://oss.sonatype.org/content/repositories/releases</url>
+    </repository>
+  </repositories>
+...
+  <dependencies>
+    <dependency>
+      <groupId>uk.co.praguematica</groupId>
+      <artifactId>smservlet</artifactId>
+      <version>1.2.0</version>
+    </dependency>
+  </dependencies>
+...
+</project>
+ 
 ##### Using smservlet from source code 
 The repository on github contains a maven2 project. To get this project, open the console and run the following:
 
