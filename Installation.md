@@ -4,7 +4,7 @@
 
 ##### Getting smservlet from OSS Sonatype maven repository 
 Add the following to your pom.xml file:
-```
+```xml
 <project>
 ...
   <repositories>
