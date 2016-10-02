@@ -12,6 +12,12 @@ Add the following to your pom.xml file:
       <id>sonatype-nexus-releases</id>
       <url>https://oss.sonatype.org/content/repositories/releases</url>
     </repository>
+    <!-- For snapshots use following -->
+    <!-- <repository> -->
+    <!--   <id>sonatype-nexus-snapshots</id> -->
+    <!--   <url>https://oss.sonatype.org/content/repositories/snapshots</url> -->
+    <!-- </repository> -->
+   
   </repositories>
 ...
   <dependencies>
