@@ -23,7 +23,7 @@ Add the following to your pom.xml file:
   </dependencies>
 ...
 </project>
- 
+```
 ##### Using smservlet from source code 
 The repository on github contains a maven2 project. To get this project, open the console and run the following:
 
