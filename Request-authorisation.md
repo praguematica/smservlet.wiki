@@ -54,7 +54,7 @@ public class ExampleServlet extends SelfMappedServlet {
   }
 }
 ```
-## Explicitly anonymous methods
+## Unprotected methods in protected servlet
 If you decide to protect the whole servlet (in `@SelfMapped` annotation), but you want a particular methods to be accessible by anonymous, you can achieve this by setting securityHandler property to `AnonymousSecurityHandler` as seen in the following example:
 
 ####Example 1 - method with anonymous access in protected servlet
