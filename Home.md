@@ -16,6 +16,7 @@ Additionally to the request mapping, smServlet does something extra:
 SMServlet process consists of 5 steps which are independent on each other. The following diagram shows the process from receiving the request to sending back the response.
 <img src="https://s3-eu-west-1.amazonaws.com/smservlet/smservlet_cycle.svg">
 <img src="https://pgmtc.net/resources/smservlet_diagram.png">
+<img src="https://pgmtc.net/resources/smservlet_diagram.svg">
 To read about the details of each step, follow the links below:
 * [request mapping](wiki/Request-Mapping)
 * [parameter deserialization](wiki/Request-parameter-deserialization)
