@@ -38,7 +38,7 @@ Once you have implemented your custom security handler, you have to define it ei
 ```java
 @SelfMapped(securityHandler = ExampleSecurityHandler.class)
 public class ExampleServlet extends SelfMappedServlet {
-  @RequestMapping("data/doSomething")
+  @RequestMapping(value = "data/doSomething", securityHandler = ExampleSecurityHandler.class)
   public Object doSomething() {
      ...
   }
@@ -54,3 +54,17 @@ public class ExampleServlet extends SelfMappedServlet {
   }
 }
 ```
+## Explicitly anonymous methods
+If you decide to protect the whole servlet (in `@SelfMapped` annotation), but you want a particular methods to be accessible by anonymous, you can achieve this by setting securityHandler property to `AnonymousSecurityHandler` as seen in the following example:
+
+####Example 1 - method with anonymous access in protected servlet
+```java
+@SelfMapped(securityHandler = ExampleSecurityHandler.class)
+public class ExampleServlet extends SelfMappedServlet {
+  @RequestMapping(value = "data/doSomethingUnprotected", securityHandler = AnonymousSecurityHandler.class)
+  public Object doSomething() {
+     ...
+  }
+}
+```
+
