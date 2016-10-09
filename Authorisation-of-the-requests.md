@@ -6,7 +6,7 @@ The security handlers can be specified in both `@SelfMapped` (on the servlet lev
 
 If `securityHandler` is specified both on the servlet and method levels, the method (specified in @RequestMapping takes precedence)
 
-### Custom security handler
+## Custom security handler
 To implement custom security handler, you need to create a class which implements `SecurityHandler` interface. 
 This interface consists of 2 methods.
 * checkAuthentication - the method returns true / false based on whether the authorisation condition has been met
@@ -32,5 +32,25 @@ public class ExampleSecurityHandler implements SecurityHandler {
 }
 ```
 
-**Example 1 - class level**
+Once you have implemented your custom security handler, you have to define it either on the SelfMapped servlet level or method level (or both). You simply provide the securityHandler property as seen in the following examples:
+
+####Example 1 - class level
 ```java
+@SelfMapped(securityHandler = ExampleSecurityHandler.class)
+public class ExampleServlet extends SelfMappedServlet {
+  @RequestMapping("data/doSomething")
+  public Object doSomething() {
+     ...
+  }
+}
+```
+####Example 2 - method level
+```java
+@SelfMapped
+public class ExampleServlet extends SelfMappedServlet {
+  @RequestMapping(value="data/doSomething", securityHandler = ExampleSecurityHandler.class)
+  public Object doSomething() {
+     ...
+  }
+}
+```
