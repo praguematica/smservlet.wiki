@@ -22,7 +22,7 @@ To read about the details of each step, follow the links below:
 * [best practices for annotated method execution](wiki/Best-Practices)
 * [response serialization](wiki/Response-Serialization)
 * [response handling](wiki/Response-Handling)
-* [request authorisation](wiki/Authorisation-of-the-requests)
+* [request authorisation](wiki/Request-authorisation)
 * [file downloading](wiki/File-Downloading)
 
 #### SMServlet - by examples
