@@ -32,7 +32,7 @@ public class ExampleSecurityHandler implements SecurityHandler {
 }
 ```
 
-Once you have implemented your custom security handler, you have to define it either on the SelfMapped servlet level or method level (or both). You simply provide the securityHandler property as seen in the following examples:
+Once you have implemented your custom security handler, you have to define it either on the SelfMapped servlet level or method level (or both). You simply provide the securityHandler property either to the `@SelfMapped` or `@RequestMapping` annotations. 
 
 ####Example 1 - class level
 ```java
@@ -53,6 +53,21 @@ public class ExampleServlet extends SelfMappedServlet {
      ...
   }
 }
+```
+
+If you need to obtain the information about the user (the very same information created by `getUserContext` method in your security handler, add a parameter with type `UserContext` into your method's signature, as seen in the following example:
+
+#### Obtaining user information in the method
+```java
+@SelfMapped
+public class ExampleServlet extends SelfMappedServlet {
+  @RequestMapping(value="data/doSomething", securityHandler = ExampleSecurityHandler.class)
+  public Object doSomething(UserContext userContext) {
+     return "We have identified user " + userContext.getUserId() + " called " + userContext.getUserName();
+  }
+}
+
+
 ```
 ## Unprotected methods in protected servlet
 If you decide to protect the whole servlet (in `@SelfMapped` annotation), but you want a particular methods to be accessible by anonymous, you can achieve this by setting securityHandler property to `AnonymousSecurityHandler` as seen in the following example:
