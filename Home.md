@@ -9,6 +9,7 @@ Additionally to the request mapping, smServlet does something extra:
 * contains mechanism to add **custom serialization and deserialization formats**
 * allows to implement **custom logic** of handling of a response
 * provides some of the **frequently used handlers** (downloading of an attachment for example)
+* provides simple mechanism for authorizing incomming requests by using security handlers
 * see [Installation and quick start guide](wiki/Installation) for getting started
 
 ***
