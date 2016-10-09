@@ -103,6 +103,13 @@ public class ExampleServlet extends SelfMappedServlet {
   }
 }
 ```
+You can provide your own authorisation handler to the method
+```java
+@RequestMapping(value="data/getUser/{id}", securityHandler=ExampleSecurityHandler.class)
+public Object getUser(@PathVariable("id") String id) {
+   User user = getUserByIdFromSomewhere(id);
+   return user;
+}
 ### Downloading files
 Downloading files is achieved by using special response handler. See [file downloading](wiki/File-Downloading) for more details.
 
