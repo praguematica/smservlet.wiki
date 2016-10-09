@@ -29,7 +29,7 @@ Add the following to your pom.xml file (or maven settings.xml file):
     <dependency>
       <groupId>uk.co.praguematica</groupId>
       <artifactId>smservlet</artifactId>
-      <version>1.2.2</version>
+      <version>1.2.3</version>
     </dependency>
     <dependency>
       <groupId>javax.servlet</groupId>
