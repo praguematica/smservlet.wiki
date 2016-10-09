@@ -1,0 +1,34 @@
+*Note: this functionality is implemented from version 1.2.3*
+
+Similarly to the [response handling](Response-Handling), smservlet offers a simple mechanism by which the requests can be protected. This is done by so called security handlers. If no security handler is defined, the path is considered to be accessible by anonymous user (no security required).
+
+The security handlers can be specified in both `@SelfMapped` (on the servlet level) and `@RequestMapping` (on the method level) annotations by providing `securityHandler` property. 
+
+If `securityHandler` is specified both on the servlet and method levels, the method (specified in @RequestMapping takes precedence)
+
+### Custom security handler
+To implement custom security handler, you need to create a class which implements `SecurityHandler` interface. 
+This interface consists of 2 methods.
+* checkAuthentication - the method returns true / false based on whether the authorisation condition has been met
+* getUserContext - returns extra information about the user.
+
+The following example checks if the userId parameter is available in the URL and if yes, the request is authorised.
+
+```java
+public class ExampleSecurityHandler implements SecurityHandler {
+    @Override
+    public boolean checkAuthentication(HttpServletRequest httpServletRequest) {
+        String userId = (String)httpServletRequest.getParameter("userId");
+        return userId != null;
+    }
+
+    @Override
+    public UserContext getUserContext(HttpServletRequest httpServletRequest) {
+        UserContext userContext = new UserContext(httpServletRequest.getParameter("userId"), (String)httpServletRequest.getParameter("userName"));
+        return userContext;
+    }
+}
+```
+
+**Example 1 - class level**
+```java
