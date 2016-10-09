@@ -1,4 +1,4 @@
-**this functionality is implemented from version 1.2.3**
+*this functionality is implemented from version 1.2.3*
 
 Similarly to the [response handling](Response-Handling), smservlet offers a simple mechanism by which the requests can be protected. This is done by so called security handlers. If no security handler is defined, the path is considered to be accessible by anonymous user (no security required).
 
